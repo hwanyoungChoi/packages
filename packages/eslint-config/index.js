@@ -1,6 +1,6 @@
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
-import importPlugin from "eslint-plugin-import";
+import { createNodeResolver, flatConfigs as importX } from "eslint-plugin-import-x";
 import tseslint from "typescript-eslint";
 
 export default [
@@ -32,11 +32,11 @@ export default [
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  importPlugin.flatConfigs.recommended,
-  importPlugin.flatConfigs.typescript,
+  importX.recommended,
+  importX.typescript,
   {
     rules: {
-      "import/order": [
+      "import-x/order": [
         "error",
         {
           groups: [
@@ -52,9 +52,9 @@ export default [
           alphabetize: { order: "asc" },
         },
       ],
-      "import/no-unresolved": "off",
-      "import/namespace": "off",
-      "import/named": "off",
+      "import-x/no-unresolved": "off",
+      "import-x/namespace": "off",
+      "import-x/named": "off",
 
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
@@ -74,9 +74,7 @@ export default [
       "no-undef": "off",
     },
     settings: {
-      "import/resolver": {
-        node: true,
-      },
+      "import-x/resolver-next": [createNodeResolver()],
     },
   },
   prettier,

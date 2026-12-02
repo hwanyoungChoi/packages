@@ -36,8 +36,8 @@
     "access": "public"
   },
   "peerDependencies": {
-    "eslint": ">=9.7.0 <10",
-    "oxlint": "^1.95.0"
+    "eslint": "^10.0.0",
+    "oxlint": "^1.96.0"
   },
   "peerDependenciesMeta": {
     "eslint": {
@@ -45,6 +45,6 @@
     }
   },
   "dependencies": {
-    "eslint-plugin-oxlint": "^1.95.0"
+    "eslint-plugin-oxlint": "^1.96.0"
   }
 }

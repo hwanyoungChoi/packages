@@ -33,7 +33,7 @@ pnpm workspace 기반 모노레포로 관리합니다.
 
 ## 요구사항
 
-- Node.js >= 20
+- Node.js ^20.19.0 || ^22.13.0 || >=24 (ESLint 10 요구사항)
 - pnpm >= 10
 
 패키지 매니저는 pnpm으로 고정돼 있습니다. `package.json`의 `packageManager` 필드로 버전이

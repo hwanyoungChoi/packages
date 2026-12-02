@@ -1,22 +1,19 @@
-import reactPlugin from "eslint-plugin-react";
-import reactHooksPlugin from "eslint-plugin-react-hooks";
+import eslintReact from "@eslint-react/eslint-plugin";
+import reactHooks from "eslint-plugin-react-hooks";
 
 import baseConfig from "./index.js";
 
 export default [
   ...baseConfig,
-  reactPlugin.configs.flat.recommended,
-  reactPlugin.configs.flat["jsx-runtime"],
+  eslintReact.configs["recommended-typescript"],
   {
     plugins: {
-      "react-hooks": reactHooksPlugin,
-    },
-    settings: {
-      react: { version: "detect" },
+      "react-hooks": reactHooks,
     },
     rules: {
-      "react/prop-types": "off",
-      "react/display-name": "off",
+      // Hooks 규칙은 React 팀 공식 플러그인(react-hooks)으로 검사한다
+      "@eslint-react/rules-of-hooks": "off",
+      "@eslint-react/exhaustive-deps": "off",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
     },
