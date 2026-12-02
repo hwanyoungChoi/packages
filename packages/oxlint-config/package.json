@@ -1,6 +1,6 @@
 {
   "name": "@conychoi/oxlint-config",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "공통 Oxlint 설정 (ESLint와 함께 쓰는 구성)",
   "type": "module",
   "files": [
